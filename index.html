@@ -1,178 +1,184 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Software Engineering Course Website</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #333; line-height: 1.6; }
-        header { position: sticky; top: 0; background: rgba(255,255,255,0.9); padding: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 100; transition: all 0.3s; }
-        header:hover { background: rgba(255,255,255,1); }
-        nav { display: flex; justify-content: space-around; }
-        nav a { text-decoration: none; color: #333; font-weight: bold; transition: color 0.3s; }
-        nav a:hover { color: #667eea; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-        section { margin-bottom: 3rem; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); opacity: 0; animation: fadeIn 1s forwards; }
-        @keyframes fadeIn { to { opacity: 1; } }
-        h1, h2 { color: #667eea; }
-        .expand { cursor: pointer; background: #f0f0f0; padding: 0.5rem; border-radius: 5px; transition: background 0.3s; }
-        .expand:hover { background: #e0e0e0; }
-        .content { display: none; }
-        .content.show { display: block; animation: slideDown 0.5s; }
-        @keyframes slideDown { from { max-height: 0; } to { max-height: 1000px; } }
-        .diagram { width: 100%; height: 300px; border: 1px solid #ccc; margin: 1rem 0; position: relative; overflow: hidden; }
-        svg { width: 100%; height: 100%; }
-        .animate { animation: morph 2s infinite; }
-        @keyframes morph { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-        .progress { position: fixed; top: 0; left: 0; width: 0%; height: 5px; background: #667eea; transition: width 0.3s; z-index: 101; }
-        .quiz { margin-top: 2rem; }
-        .quiz button { background: #667eea; color: white; border: none; padding: 0.5rem; cursor: pointer; transition: background 0.3s; }
-        .quiz button:hover { background: #5a6fd8; }
-        footer { text-align: center; padding: 1rem; background: #333; color: white; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering Revision Guide</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f0f8ff; color: #333; margin: 20px; padding: 0; }
+h1 { text-align: center; color: #003366; }
+details { background: #ffffff; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; }
+summary { font-size: 1.1em; font-weight: bold; cursor: pointer; }
+summary:hover { color: #003366; }
+.content { margin: 10px 20px; }
+.quiz { background: #eef; padding: 10px; margin: 10px 20px; border: 1px dashed #99c; border-radius: 5px; }
+.quiz p { margin: 5px 0; }
+.quiz label { margin-right: 10px; }
+button { background: #0066cc; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+button:hover { background: #004999; }
+</style>
 </head>
 <body>
-    <div class="progress" id="progress"></div>
-    <header>
-        <nav>
-            <a href="#unit1">Unit 1</a>
-            <a href="#unit2">Unit 2</a>
-            <a href="#unit3">Unit 3</a>
-            <a href="#unit4">Unit 4</a>
-            <a href="#unit5">Unit 5</a>
-        </nav>
-    </header>
-    <div class="container">
-        <section id="intro">
-            <h1>Software Engineering Course: Comprehensive Guide</h1>
-            <p>This website provides an in-depth exploration of software engineering topics, with animations, diagrams, and interactive elements for better understanding. Scroll to explore units.</p>
-        </section>
+<h1>Software Engineering (BTC0C503) Revision Guide</h1>
 
-        <section id="unit1">
-            <h2>Unit 1: Introduction to Professional Software Development</h2>
-            <div class="expand" onclick="toggle(this)">Introduction: Professional software development, Software engineering ethics, Case studies.</div>
-            <div class="content">
-                <p>Professional software development emphasizes systematic approaches to building reliable, maintainable software. Ethics in software engineering, as per ACM/IEEE codes, include prioritizing user safety, avoiding harm, and ensuring transparency. Case studies like the Therac-25 radiation therapy machine failure (1980s) highlight ethical lapses leading to patient deaths due to inadequate testing.</p>
-            </div>
-            <div class="expand" onclick="toggle(this)">Software processes: Software process models, Process activities, Coping with change, The rational unified process.</div>
-            <div class="content">
-                <p>Software process models include Waterfall (linear, sequential) and Spiral (iterative, risk-focused). Process activities: Requirements, design, implementation, testing, deployment. Coping with change involves agile methods. Rational Unified Process (RUP) is an iterative framework with phases: Inception, Elaboration, Construction, Transition.</p>
-                <div class="diagram">
-                    <svg>
-                        <circle cx="50%" cy="50%" r="40" fill="#667eea" class="animate" onmouseover="this.classList.add('animate')" onmouseout="this.classList.remove('animate')">
-                            <animateTransform attributeName="transform" type="scale" values="1;1.2;1" dur="2s" repeatCount="indefinite"/>
-                        </circle>
-                        <text x="50%" y="55%" text-anchor="middle" fill="white">RUP Phases</text>
-                        <path d="M100 150 L200 150 L200 200 L100 200 Z" stroke="#333" fill="none" stroke-width="2">
-                            <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite"/>
-                        </path>
-                        <text x="150" y="180" text-anchor="middle">Inception</text>
-                    </svg>
-                </div>
-            </div>
-            <div class="quiz">
-                <p>Quiz: What is the first phase of RUP? <input type="text" id="q1"><button onclick="check('q1', 'Inception')">Check</button></p>
-            </div>
-        </section>
+<details open>
+<summary>Unit 1: Introduction, Ethics, Process Models, RUP</summary>
+<div class="content">
+  <p>Welcome to Software Engineering! 🎉 Here we learn how building software is like engineering: plan carefully, manage projects, and build awesome programs step by step. It covers everything from requirements to maintenance. Think of it as planning a big rocket launch, but with code!</p>
+  <p><strong>Ethics:</strong> As future engineers, be honest and responsible. Follow the code of conduct: write quality code, respect users, avoid plagiarism (no copying code without permission), and protect people’s privacy and data.</p>
+  <p><strong>Process Models:</strong> These are recipes for building software. Key models include:</p>
+  <ul>
+    <li><strong>Waterfall Model:</strong> A linear, sequential approach. Finish one phase (like design) before moving on. (See diagram below)</li>
+    <li><strong>V-Model:</strong> Like waterfall but pairs each development phase with a testing phase.</li>
+    <li><strong>Iterative/Incremental:</strong> Build the software in small chunks (increments), revisiting phases (iterative). Encourages feedback and improvements.</li>
+    <li><strong>Spiral Model:</strong> Goes in cycles (spirals), focusing on risk assessment each time, great for large projects.</li>
+  </ul>
+  <svg xmlns="http://www.w3.org/2000/svg" width="800" height="120">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="black"/>
+      </marker>
+    </defs>
+    <rect x="10" y="30" width="120" height="40" fill="#a3c9a8" stroke="#333" stroke-width="2"/>
+    <text x="70" y="55" fill="#000" text-anchor="middle" font-size="12">Requirements</text>
+    <line x1="130" y1="50" x2="170" y2="50" stroke="#000" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="170" y="30" width="120" height="40" fill="#a3c9a8" stroke="#333" stroke-width="2"/>
+    <text x="230" y="55" fill="#000" text-anchor="middle" font-size="12">Design</text>
+    <line x1="290" y1="50" x2="330" y2="50" stroke="#000" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="330" y="30" width="120" height="40" fill="#a3c9a8" stroke="#333" stroke-width="2"/>
+    <text x="390" y="55" fill="#000" text-anchor="middle" font-size="12">Implementation</text>
+    <line x1="450" y1="50" x2="490" y2="50" stroke="#000" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="490" y="30" width="120" height="40" fill="#a3c9a8" stroke="#333" stroke-width="2"/>
+    <text x="550" y="55" fill="#000" text-anchor="middle" font-size="12">Testing</text>
+    <line x1="610" y1="50" x2="650" y2="50" stroke="#000" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="650" y="30" width="120" height="40" fill="#a3c9a8" stroke="#333" stroke-width="2"/>
+    <text x="710" y="55" fill="#000" text-anchor="middle" font-size="12">Maintenance</text>
+  </svg>
+  <p><em>Figure: Waterfall process model (requirements to maintenance).</em></p>
+  <p><strong>Rational Unified Process (RUP):</strong> An iterative framework from IBM. It has 4 phases: <em>Inception</em> (sketch scope), <em>Elaboration</em> (plan & architecture), <em>Construction</em> (build the system), <em>Transition</em> (deliver to users). Each phase has milestones. RUP is often shown in a "hump chart" where activities (like requirements, design, coding) peak at different times.</p>
+  <div class="quiz">
+    <p><strong>Quiz:</strong> Which of these is <strong>NOT</strong> an iterative process model?</p>
+    <input type="radio" id="u1a" name="quiz1" value="A"><label for="u1a">A) Waterfall</label><br>
+    <input type="radio" id="u1b" name="quiz1" value="B"><label for="u1b">B) Spiral</label><br>
+    <input type="radio" id="u1c" name="quiz1" value="C"><label for="u1c">C) Scrum (an Agile method)</label><br>
+    <button onclick="checkQuiz('quiz1', 'A')">Check Answer</button>
+    <p id="quiz1Result"></p>
+  </div>
+</div>
+</details>
 
-        <section id="unit2">
-            <h2>Unit 2: Agile Software Development and Requirements Engineering</h2>
-            <div class="expand" onclick="toggle(this)">Agile software development: Agile methods, Plan-driven and agile development, Extreme programming, Agile project management, Scaling agile methods.</div>
-            <div class="content">
-                <p>Agile methods prioritize flexibility over rigid planning, as per the 2001 Agile Manifesto (individuals, interactions, working software, collaboration, responding to change). Plan-driven (e.g., Waterfall) vs. Agile (e.g., Scrum). Extreme Programming (XP) emphasizes pair programming, TDD, and continuous integration. Agile project management uses sprints. Scaling: SAFe or LeSS for large teams.</p>
-            </div>
-            <div class="expand" onclick="toggle(this)">Requirements engineering: Functional and non-functional requirements, The software requirements document, Requirements specification, Requirements engineering processes, Requirements elicitation and analysis, Requirements validation, Requirements management.</div>
-            <div class="content">
-                <p>Functional requirements specify what the system does (e.g., "User can log in"). Non-functional: Performance, security. SRD documents these. Specification uses natural language or models. Processes: Elicitation (interviews), analysis (prioritization), validation (reviews), management (tracing changes).</p>
-                <div class="diagram">
-                    <svg>
-                        <rect x="10%" y="20%" width="80%" height="60%" fill="#f0f0f0" stroke="#333">
-                            <animate attributeName="fill" values="#f0f0f0;#667eea;#f0f0f0" dur="3s" repeatCount="indefinite"/>
-                        </rect>
-                        <text x="50%" y="50%" text-anchor="middle">Requirements Flow</text>
-                        <line x1="20%" y1="50%" x2="80%" y2="50%" stroke="#333" stroke-width="2">
-                            <animateMotion dur="2s" repeatCount="indefinite" path="M0,0 L100,0"/>
-                        </line>
-                    </svg>
-                </div>
-            </div>
-            <div class="quiz">
-                <p>Quiz: What does XP stand for? <input type="text" id="q2"><button onclick="check('q2', 'Extreme Programming')">Check</button></p>
-            </div>
-        </section>
+<details>
+<summary>Unit 2: Agile Development, Requirements Engineering</summary>
+<div class="content">
+  <p><strong>Agile development</strong> is all about being flexible and fast. 🏃💨 Instead of planning everything in advance (like in waterfall), agile teams work in short cycles (sprints) and adapt based on feedback. The <em>Agile Manifesto</em> values <em>"Individuals and interactions"</em> over processes, and <em>"Responding to change"</em> over sticking to a plan. Scrum, XP (Extreme Programming), and Kanban are examples of agile methods. Teams have roles (e.g., Scrum Master, Product Owner) and daily stand-up meetings to stay on track.</p>
+  <p><strong>Requirements Engineering:</strong> This is about finding out what the software should do. We gather requirements by talking to users or stakeholders. Requirements can be:</p>
+  <ul>
+    <li><strong>Functional requirements:</strong> Features and functions (e.g., "The app lets users log in").</li>
+    <li><strong>Non-functional requirements:</strong> Quality attributes (e.g., "The system should load pages quickly").</li>
+  </ul>
+  <p>Requirements are often documented as a <em>Software Requirements Specification (SRS)</em>, or in agile as <em>user stories</em> ("As a user, I want X so that Y"). Good requirements are clear, testable, and agreed upon by stakeholders.</p>
+  <div class="quiz">
+    <p><strong>Quiz:</strong> In Agile development, which is valued more?</p>
+    <input type="radio" id="u2a" name="quiz2" value="A"><label for="u2a">A) Following a plan</label><br>
+    <input type="radio" id="u2b" name="quiz2" value="B"><label for="u2b">B) Responding to change</label><br>
+    <button onclick="checkQuiz('quiz2', 'B')">Check Answer</button>
+    <p id="quiz2Result"></p>
+  </div>
+</div>
+</details>
 
-        <section id="unit3">
-            <h2>Unit 3: System Modeling and Architectural Design</h2>
-            <div class="expand" onclick="toggle(this)">System modeling: Context models, Interaction models, Structural models, Behavioral models, Model-driven engineering.</div>
-            <div class="content">
-                <p>Context models show system boundaries. Interaction models (sequence diagrams) depict message flows. Structural models (class diagrams) show entities. Behavioral models (state machines) show states. Model-driven engineering (MDE) generates code from models.</p>
-            </div>
-            <div class="expand" onclick="toggle(this)">Architectural design: Architectural design decisions, Architectural views, Architectural patterns, Application architectures.</div>
-            <div class="content">
-                <p>Decisions: Layered vs. microservices. Views: Logical, physical. Patterns: MVC, Client-Server. Architectures: Web-based, embedded.</p>
-                <div class="diagram">
-                    <svg>
-                        <ellipse cx="50%" cy="30%" rx="30%" ry="10%" fill="#667eea">
-                            <animate attributeName="cy" values="30%;70%;30%" dur="3s" repeatCount="indefinite"/>
-                        </ellipse>
-                        <text x="50%" y="35%" text-anchor="middle" fill="white">MVC Pattern</text>
-                    </svg>
-                </div>
-            </div>
-            <div class="quiz">
-                <p>Quiz: What does MDE stand for? <input type="text" id="q3"><button onclick="check('q3', 'Model-driven Engineering')">Check</button></p>
-            </div>
-        </section>
+<details>
+<summary>Unit 3: System Modeling, Architectural Design</summary>
+<div class="content">
+  <p><strong>System Modeling:</strong> We use diagrams to visualize the system. UML (Unified Modeling Language) is a common notation. Key UML diagrams include:</p>
+  <ul>
+    <li><strong>Use-Case Diagram:</strong> Shows actors (users or other systems) and their interactions (use cases, usually shown as ovals). It captures functional requirements.</li>
+    <li><strong>Class Diagram:</strong> Shows classes (like boxes with name, attributes, methods) and relationships (inheritance, associations). It’s a blueprint of the system’s structure.</li>
+    <li><strong>Sequence Diagram:</strong> Shows how objects interact over time (messages between lifelines).</li>
+  </ul>
+  <p><strong>Architectural Design:</strong> This is the high-level structure of the software. Think of it as building the framework of a house. For example, a <em>layered architecture</em> might have separate layers for UI (presentation), business logic, and data storage. A <em>client-server</em> architecture splits an app into a client (frontend) and server (backend). Modern apps may use <em>microservices</em>, which are small independent services that work together.</p>
+  <svg xmlns="http://www.w3.org/2000/svg" width="300" height="200">
+    <defs>
+      <marker id="arrowdown" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 5 10 L 10 0 z" fill="#000"/>
+      </marker>
+    </defs>
+    <rect x="100" y="10" width="100" height="40" fill="#f4c2c2" stroke="#333" stroke-width="2"/>
+    <text x="150" y="35" fill="#000" text-anchor="middle" font-size="12">Presentation</text>
+    <line x1="150" y1="50" x2="150" y2="70" stroke="#000" stroke-width="2" marker-end="url(#arrowdown)"/>
+    <rect x="100" y="70" width="100" height="40" fill="#f4c2c2" stroke="#333" stroke-width="2"/>
+    <text x="150" y="95" fill="#000" text-anchor="middle" font-size="12">Business Logic</text>
+    <line x1="150" y1="110" x2="150" y2="130" stroke="#000" stroke-width="2" marker-end="url(#arrowdown)"/>
+    <rect x="100" y="130" width="100" height="40" fill="#f4c2c2" stroke="#333" stroke-width="2"/>
+    <text x="150" y="155" fill="#000" text-anchor="middle" font-size="12">Database</text>
+  </svg>
+  <p><em>Figure: A simple layered architecture (Presentation, Business Logic, Database).</em></p>
+  <div class="quiz">
+    <p><strong>Quiz:</strong> Which UML diagram shows objects interacting over time?</p>
+    <input type="radio" id="u3a" name="quiz3" value="A"><label for="u3a">A) Class Diagram</label><br>
+    <input type="radio" id="u3b" name="quiz3" value="B"><label for="u3b">B) Sequence Diagram</label><br>
+    <input type="radio" id="u3c" name="quiz3" value="C"><label for="u3c">C) Use-Case Diagram</label><br>
+    <button onclick="checkQuiz('quiz3', 'B')">Check Answer</button>
+    <p id="quiz3Result"></p>
+  </div>
+</div>
+</details>
 
-        <section id="unit4">
-            <h2>Unit 4: Design and Implementation</h2>
-            <div class="expand" onclick="toggle(this)">Design and implementation, Object-oriented design using UML, Design patterns Implementation issues, Open source development.</div>
-            <div class="content">
-                <p>OO design uses UML (diagrams for classes, sequences). Patterns: Singleton, Observer. Issues: Code reuse, modularity. Open source: GitHub, licenses like MIT.</p>
-                <div class="diagram">
-                    <svg>
-                        <rect x="40%" y="40%" width="20%" height="20%" fill="#667eea" class="animate"/>
-                        <text x="50%" y="52%" text-anchor="middle" fill="white">Class Diagram</text>
-                    </svg>
-                </div>
-            </div>
-            <div class="quiz">
-                <p>Quiz: Name a design pattern. <input type="text" id="q4"><button onclick="check('q4', 'Singleton')">Check</button></p>
-            </div>
-        </section>
+<details>
+<summary>Unit 4: OO Design (UML), Implementation, Open-Source Development</summary>
+<div class="content">
+  <p><strong>Object-Oriented Design (OOD):</strong> We model software as objects (real-world concepts). Core principles include <em>encapsulation</em> (bundling data with methods), <em>inheritance</em> (subclasses inherit traits from parent classes), <em>polymorphism</em> (one interface, many forms), and <em>abstraction</em> (hiding details). We use UML class diagrams for OOD: each class box lists attributes (data) and methods (functions).</p>
+  <p><strong>Implementation:</strong> This is writing the actual code in a programming language. Follow coding standards and use version control (like Git) to manage changes. Good documentation and comments help the team understand the code. Continuous integration tools can automatically test and build your code as you go.</p>
+  <p><strong>Open-Source Development:</strong> Many software projects are open-source, meaning their code is publicly available and anyone can contribute. Examples include Linux, Firefox, and TensorFlow. Open-source encourages collaboration and sharing. Platforms like GitHub let developers from around the world work together, review code, and improve software for free.</p>
+  <div class="quiz">
+    <p><strong>Quiz:</strong> In object-oriented programming, combining data and methods in one unit is called... ?</p>
+    <input type="radio" id="u4a" name="quiz4" value="A"><label for="u4a">A) Encapsulation</label><br>
+    <input type="radio" id="u4b" name="quiz4" value="B"><label for="u4b">B) Inheritance</label><br>
+    <input type="radio" id="u4c" name="quiz4" value="C"><label for="u4c">C) Abstraction</label><br>
+    <button onclick="checkQuiz('quiz4', 'A')">Check Answer</button>
+    <p id="quiz4Result"></p>
+  </div>
+</div>
+</details>
 
-        <section id="unit5">
-            <h2>Unit 5: Software Testing and Dependability</h2>
-            <div class="expand" onclick="toggle(this)">Software testing, Development testing, Test-driven development, Release testing, User testing.</div>
-            <div class="content">
-                <p>Testing: Unit, integration. TDD: Write tests first. Release: Beta testing. User: Acceptance.</p>
-            </div>
-            <div class="expand" onclick="toggle(this)">Dependability properties, Availability and reliability, Safety Security.</div>
-            <div class="content">
-                <p>Dependability: Reliability (MTBF), availability (uptime). Safety: Hazard analysis. Security: Encryption, audits.</p>
-                <div class="diagram">
-                    <svg>
-                        <circle cx="50%" cy="50%" r="40" fill="none" stroke="#667eea" stroke-width="4">
-                            <animate attributeName="r" values="40;50;40" dur="2s" repeatCount="indefinite"/>
-                        </circle>
-                        <text x="50%" y="55%" text-anchor="middle">Testing Cycle</text>
-                    </svg>
-                </div>
-            </div>
-            <div class="quiz">
-                <p>Quiz: What is TDD? <input type="text" id="q5"><button onclick="check('q5', 'Test-driven Development')">Check</button></p>
-            </div>
-        </section>
-    </div>
-    <footer>&copy; 2023 Software Engineering Guide. All rights reserved.</footer>
+<details>
+<summary>Unit 5: Testing, Reliability, and Security</summary>
+<div class="content">
+  <p><strong>Testing:</strong> Before releasing software, we must test it. Types of testing include <em>unit testing</em> (test individual pieces of code), <em>integration testing</em> (test combined parts), <em>system testing</em> (test the whole product), and <em>acceptance testing</em> (done by the user). Automated tests help catch bugs early. Write clear test cases and fix bugs as they are found!</p>
+  <p><strong>Reliability:</strong> Reliable software consistently works under expected conditions. It should be fault-tolerant: if something goes wrong (like a lost network connection), the software handles it gracefully instead of crashing. Think of reliability in critical systems (airplanes, medical devices): they have to be super dependable.</p>
+  <p><strong>Security:</strong> Software must be secure against threats. The <em>CIA triad</em> is key: <em>Confidentiality</em> (keep data secret), <em>Integrity</em> (data not tampered), <em>Availability</em> (services up when needed). Use techniques like authentication (passwords), encryption (scrambling data), and secure coding practices. Always check for vulnerabilities (e.g., SQL injection) and fix them!</p>
+  <div class="quiz">
+    <p><strong>Quiz:</strong> Which type of testing focuses on individual functions or classes?</p>
+    <input type="radio" id="u5a" name="quiz5" value="A"><label for="u5a">A) System Testing</label><br>
+    <input type="radio" id="u5b" name="quiz5" value="B"><label for="u5b">B) Unit Testing</label><br>
+    <input type="radio" id="u5c" name="quiz5" value="C"><label for="u5c">C) Integration Testing</label><br>
+    <button onclick="checkQuiz('quiz5', 'B')">Check Answer</button>
+    <p id="quiz5Result"></p>
+  </div>
+</div>
+</details>
 
-    <script>
-        function toggle(el) { el.nextElementSibling.classList.toggle('show'); }
-        function check(id, ans) { alert(document.getElementById(id).value.toLowerCase() === ans.toLowerCase() ? 'Correct!' : 'Try again.'); }
-        window.addEventListener('scroll', () => {
-            const scroll = (window.pageYOffset / (document.body.scrollHeight - window.innerHeight)) * 100;
-            document.getElementById('progress').style.width = scroll + '%';
-        });
-    </script>
+<script>
+function checkQuiz(qName, correctVal) {
+  var options = document.getElementsByName(qName);
+  var selected = null;
+  for (var i = 0; i < options.length; i++) {
+    if (options[i].checked) { selected = options[i].value; }
+  }
+  var resultElem = document.getElementById(qName + "Result");
+  if (!selected) {
+    resultElem.textContent = "Please select an answer!";
+    resultElem.style.color = "#c00";
+    return;
+  }
+  if (selected === correctVal) {
+    resultElem.textContent = "✔️ Correct!";
+    resultElem.style.color = "green";
+  } else {
+    resultElem.textContent = "❌ Incorrect.";
+    resultElem.style.color = "red";
+  }
+}
+</script>
 </body>
 </html>
