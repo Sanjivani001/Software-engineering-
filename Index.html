@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Engineering Course Website</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #333; line-height: 1.6; }
+        header { position: sticky; top: 0; background: rgba(255,255,255,0.9); padding: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 100; transition: all 0.3s; }
+        header:hover { background: rgba(255,255,255,1); }
+        nav { display: flex; justify-content: space-around; }
+        nav a { text-decoration: none; color: #333; font-weight: bold; transition: color 0.3s; }
+        nav a:hover { color: #667eea; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        section { margin-bottom: 3rem; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); opacity: 0; animation: fadeIn 1s forwards; }
+        @keyframes fadeIn { to { opacity: 1; } }
+        h1, h2 { color: #667eea; }
+        .expand { cursor: pointer; background: #f0f0f0; padding: 0.5rem; border-radius: 5px; transition: background 0.3s; }
+        .expand:hover { background: #e0e0e0; }
+        .content { display: none; }
+        .content.show { display: block; animation: slideDown 0.5s; }
+        @keyframes slideDown { from { max-height: 0; } to { max-height: 1000px; } }
+        .diagram { width: 100%; height: 300px; border: 1px solid #ccc; margin: 1rem 0; position: relative; overflow: hidden; }
+        svg { width: 100%; height: 100%; }
+        .animate { animation: morph 2s infinite; }
+        @keyframes morph { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .progress { position: fixed; top: 0; left: 0; width: 0%; height: 5px; background: #667eea; transition: width 0.3s; z-index: 101; }
+        .quiz { margin-top: 2rem; }
+        .quiz button { background: #667eea; color: white; border: none; padding: 0.5rem; cursor: pointer; transition: background 0.3s; }
+        .quiz button:hover { background: #5a6fd8; }
+        footer { text-align: center; padding: 1rem; background: #333; color: white; }
+    </style>
+</head>
+<body>
+    <div class="progress" id="progress"></div>
+    <header>
+        <nav>
+            <a href="#unit1">Unit 1</a>
+            <a href="#unit2">Unit 2</a>
+            <a href="#unit3">Unit 3</a>
+            <a href="#unit4">Unit 4</a>
+            <a href="#unit5">Unit 5</a>
+        </nav>
+    </header>
+    <div class="container">
+        <section id="intro">
+            <h1>Software Engineering Course: Comprehensive Guide</h1>
+            <p>This website provides an in-depth exploration of software engineering topics, with animations, diagrams, and interactive elements for better understanding. Scroll to explore units.</p>
+        </section>
+
+        <section id="unit1">
+            <h2>Unit 1: Introduction to Professional Software Development</h2>
+            <div class="expand" onclick="toggle(this)">Introduction: Professional software development, Software engineering ethics, Case studies.</div>
+            <div class="content">
+                <p>Professional software development emphasizes systematic approaches to building reliable, maintainable software. Ethics in software engineering, as per ACM/IEEE codes, include prioritizing user safety, avoiding harm, and ensuring transparency. Case studies like the Therac-25 radiation therapy machine failure (1980s) highlight ethical lapses leading to patient deaths due to inadequate testing.</p>
+            </div>
+            <div class="expand" onclick="toggle(this)">Software processes: Software process models, Process activities, Coping with change, The rational unified process.</div>
+            <div class="content">
+                <p>Software process models include Waterfall (linear, sequential) and Spiral (iterative, risk-focused). Process activities: Requirements, design, implementation, testing, deployment. Coping with change involves agile methods. Rational Unified Process (RUP) is an iterative framework with phases: Inception, Elaboration, Construction, Transition.</p>
+                <div class="diagram">
+                    <svg>
+                        <circle cx="50%" cy="50%" r="40" fill="#667eea" class="animate" onmouseover="this.classList.add('animate')" onmouseout="this.classList.remove('animate')">
+                            <animateTransform attributeName="transform" type="scale" values="1;1.2;1" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <text x="50%" y="55%" text-anchor="middle" fill="white">RUP Phases</text>
+                        <path d="M100 150 L200 150 L200 200 L100 200 Z" stroke="#333" fill="none" stroke-width="2">
+                            <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite"/>
+                        </path>
+                        <text x="150" y="180" text-anchor="middle">Inception</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="quiz">
+                <p>Quiz: What is the first phase of RUP? <input type="text" id="q1"><button onclick="check('q1', 'Inception')">Check</button></p>
+            </div>
+        </section>
+
+        <section id="unit2">
+            <h2>Unit 2: Agile Software Development and Requirements Engineering</h2>
+            <div class="expand" onclick="toggle(this)">Agile software development: Agile methods, Plan-driven and agile development, Extreme programming, Agile project management, Scaling agile methods.</div>
+            <div class="content">
+                <p>Agile methods prioritize flexibility over rigid planning, as per the 2001 Agile Manifesto (individuals, interactions, working software, collaboration, responding to change). Plan-driven (e.g., Waterfall) vs. Agile (e.g., Scrum). Extreme Programming (XP) emphasizes pair programming, TDD, and continuous integration. Agile project management uses sprints. Scaling: SAFe or LeSS for large teams.</p>
+            </div>
+            <div class="expand" onclick="toggle(this)">Requirements engineering: Functional and non-functional requirements, The software requirements document, Requirements specification, Requirements engineering processes, Requirements elicitation and analysis, Requirements validation, Requirements management.</div>
+            <div class="content">
+                <p>Functional requirements specify what the system does (e.g., "User can log in"). Non-functional: Performance, security. SRD documents these. Specification uses natural language or models. Processes: Elicitation (interviews), analysis (prioritization), validation (reviews), management (tracing changes).</p>
+                <div class="diagram">
+                    <svg>
+                        <rect x="10%" y="20%" width="80%" height="60%" fill="#f0f0f0" stroke="#333">
+                            <animate attributeName="fill" values="#f0f0f0;#667eea;#f0f0f0" dur="3s" repeatCount="indefinite"/>
+                        </rect>
+                        <text x="50%" y="50%" text-anchor="middle">Requirements Flow</text>
+                        <line x1="20%" y1="50%" x2="80%" y2="50%" stroke="#333" stroke-width="2">
+                            <animateMotion dur="2s" repeatCount="indefinite" path="M0,0 L100,0"/>
+                        </line>
+                    </svg>
+                </div>
+            </div>
+            <div class="quiz">
+                <p>Quiz: What does XP stand for? <input type="text" id="q2"><button onclick="check('q2', 'Extreme Programming')">Check</button></p>
+            </div>
+        </section>
+
+        <section id="unit3">
+            <h2>Unit 3: System Modeling and Architectural Design</h2>
+            <div class="expand" onclick="toggle(this)">System modeling: Context models, Interaction models, Structural models, Behavioral models, Model-driven engineering.</div>
+            <div class="content">
+                <p>Context models show system boundaries. Interaction models (sequence diagrams) depict message flows. Structural models (class diagrams) show entities. Behavioral models (state machines) show states. Model-driven engineering (MDE) generates code from models.</p>
+            </div>
+            <div class="expand" onclick="toggle(this)">Architectural design: Architectural design decisions, Architectural views, Architectural patterns, Application architectures.</div>
+            <div class="content">
+                <p>Decisions: Layered vs. microservices. Views: Logical, physical. Patterns: MVC, Client-Server. Architectures: Web-based, embedded.</p>
+                <div class="diagram">
+                    <svg>
+                        <ellipse cx="50%" cy="30%" rx="30%" ry="10%" fill="#667eea">
+                            <animate attributeName="cy" values="30%;70%;30%" dur="3s" repeatCount="indefinite"/>
+                        </ellipse>
+                        <text x="50%" y="35%" text-anchor="middle" fill="white">MVC Pattern</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="quiz">
+                <p>Quiz: What does MDE stand for? <input type="text" id="q3"><button onclick="check('q3', 'Model-driven Engineering')">Check</button></p>
+            </div>
+        </section>
+
+        <section id="unit4">
+            <h2>Unit 4: Design and Implementation</h2>
+            <div class="expand" onclick="toggle(this)">Design and implementation, Object-oriented design using UML, Design patterns Implementation issues, Open source development.</div>
+            <div class="content">
+                <p>OO design uses UML (diagrams for classes, sequences). Patterns: Singleton, Observer. Issues: Code reuse, modularity. Open source: GitHub, licenses like MIT.</p>
+                <div class="diagram">
+                    <svg>
+                        <rect x="40%" y="40%" width="20%" height="20%" fill="#667eea" class="animate"/>
+                        <text x="50%" y="52%" text-anchor="middle" fill="white">Class Diagram</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="quiz">
+                <p>Quiz: Name a design pattern. <input type="text" id="q4"><button onclick="check('q4', 'Singleton')">Check</button></p>
+            </div>
+        </section>
+
+        <section id="unit5">
+            <h2>Unit 5: Software Testing and Dependability</h2>
+            <div class="expand" onclick="toggle(this)">Software testing, Development testing, Test-driven development, Release testing, User testing.</div>
+            <div class="content">
+                <p>Testing: Unit, integration. TDD: Write tests first. Release: Beta testing. User: Acceptance.</p>
+            </div>
+            <div class="expand" onclick="toggle(this)">Dependability properties, Availability and reliability, Safety Security.</div>
+            <div class="content">
+                <p>Dependability: Reliability (MTBF), availability (uptime). Safety: Hazard analysis. Security: Encryption, audits.</p>
+                <div class="diagram">
+                    <svg>
+                        <circle cx="50%" cy="50%" r="40" fill="none" stroke="#667eea" stroke-width="4">
+                            <animate attributeName="r" values="40;50;40" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <text x="50%" y="55%" text-anchor="middle">Testing Cycle</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="quiz">
+                <p>Quiz: What is TDD? <input type="text" id="q5"><button onclick="check('q5', 'Test-driven Development')">Check</button></p>
+            </div>
+        </section>
+    </div>
+    <footer>&copy; 2023 Software Engineering Guide. All rights reserved.</footer>
+
+    <script>
+        function toggle(el) { el.nextElementSibling.classList.toggle('show'); }
+        function check(id, ans) { alert(document.getElementById(id).value.toLowerCase() === ans.toLowerCase() ? 'Correct!' : 'Try again.'); }
+        window.addEventListener('scroll', () => {
+            const scroll = (window.pageYOffset / (document.body.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('progress').style.width = scroll + '%';
+        });
+    </script>
+</body>
+</html>
